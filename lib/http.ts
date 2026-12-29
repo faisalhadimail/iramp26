@@ -1,11 +1,14 @@
-import type { IncomingMessage, ServerResponse } from 'node:http';
-
-export type ServerlessReq = IncomingMessage & {
+export type ServerlessReq = AsyncIterable<string | Uint8Array> & {
+  url?: string;
+  method?: string;
   query?: Record<string, string | string[] | undefined>;
   body?: unknown;
 };
 
-export type ServerlessRes = ServerResponse & {
+export type ServerlessRes = {
+  statusCode: number;
+  setHeader: (name: string, value: string | string[]) => unknown;
+  end: (chunk?: unknown) => unknown;
   status?: (code: number) => ServerlessRes;
   json?: (body: unknown) => void;
 };
@@ -26,11 +29,22 @@ export async function readJsonBody<T = Record<string, unknown>>(req: ServerlessR
   if (typeof req.body === 'string' && req.body.trim()) {
     return JSON.parse(req.body) as T;
   }
-  const chunks: Buffer[] = [];
+  const encoder = new TextEncoder();
+  const chunks: Uint8Array[] = [];
+  let totalLength = 0;
   for await (const chunk of req) {
-    chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+    const bytes = typeof chunk === 'string' ? encoder.encode(chunk) : chunk;
+    chunks.push(bytes);
+    totalLength += bytes.byteLength;
   }
-  const raw = Buffer.concat(chunks).toString('utf8').trim();
+  if (totalLength === 0) return {} as T;
+  const merged = new Uint8Array(totalLength);
+  let offset = 0;
+  for (const chunk of chunks) {
+    merged.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  const raw = new TextDecoder('utf-8').decode(merged).trim();
   if (!raw) return {} as T;
   return JSON.parse(raw) as T;
 }
