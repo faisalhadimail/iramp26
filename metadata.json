@@ -1,0 +1,6 @@
+{
+  "name": "IRAMap — Cek Jangkauan & Pendaftaran Internet Rakyat",
+  "description": "Peta interaktif jangkauan jaringan Internet Rakyat (5G FWA) berbasis data live IRAMap dengan pengecekan koordinat/alamat dan formulir pendaftaran pelanggan untuk lokasi tercover.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
