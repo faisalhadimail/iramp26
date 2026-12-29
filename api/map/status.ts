@@ -1,5 +1,5 @@
-import { getMapStatus } from '../../lib/iramap.ts';
-import { sendJson, type ServerlessReq, type ServerlessRes } from '../../lib/http.ts';
+import { getMapStatus } from '../../lib/iramap.js';
+import { sendJson, type ServerlessReq, type ServerlessRes } from '../../lib/http.js';
 
 export default async function handler(_req: ServerlessReq, res: ServerlessRes) {
   try {

@@ -1,5 +1,5 @@
-import { syncMapData } from '../../lib/iramap.ts';
-import { sendJson, type ServerlessReq, type ServerlessRes } from '../../lib/http.ts';
+import { syncMapData } from '../../lib/iramap.js';
+import { sendJson, type ServerlessReq, type ServerlessRes } from '../../lib/http.js';
 
 export default async function handler(req: ServerlessReq, res: ServerlessRes) {
   if (req.method && req.method !== 'POST') {

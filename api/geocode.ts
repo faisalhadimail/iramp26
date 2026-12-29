@@ -1,5 +1,5 @@
-import { searchAddressGeocode } from '../lib/iramap.ts';
-import { getQueryParam, sendJson, type ServerlessReq, type ServerlessRes } from '../lib/http.ts';
+import { searchAddressGeocode } from '../lib/iramap.js';
+import { getQueryParam, sendJson, type ServerlessReq, type ServerlessRes } from '../lib/http.js';
 
 export default async function handler(req: ServerlessReq, res: ServerlessRes) {
   try {

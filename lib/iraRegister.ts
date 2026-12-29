@@ -22,7 +22,7 @@ export async function getRegisterPackages(): Promise<UpstreamResult> {
       'x-api-key': IRA_API_KEY,
     },
   });
-  const json = await res.json();
+  const json = (await res.json()) as { data?: unknown };
   return {
     status: res.ok ? 200 : res.status,
     data: { ok: res.ok, data: json?.data ?? [] },
@@ -40,7 +40,7 @@ export async function getSettingValue(key: string): Promise<UpstreamResult> {
       'x-api-key': IRA_API_KEY,
     },
   });
-  const json = await res.json();
+  const json = (await res.json()) as { data?: unknown };
   return {
     status: res.ok ? 200 : res.status,
     data: { ok: res.ok, data: json?.data ?? null },
@@ -91,7 +91,7 @@ export async function getRegions(level: string, parentId?: string): Promise<Upst
       'x-api-key': IRA_API_KEY,
     },
   });
-  const json = await res.json();
+  const json = (await res.json()) as { data?: unknown };
   return {
     status: res.ok ? 200 : res.status,
     data: { ok: res.ok, data: Array.isArray(json?.data) ? json.data : [] },
@@ -121,7 +121,7 @@ export async function autocompleteLocation(body: {
       ...(body.region ? { region: body.region } : {}),
     }),
   });
-  const json = await res.json();
+  const json = (await res.json()) as { data?: unknown; message?: string };
   if (!res.ok) {
     return {
       status: res.status,
